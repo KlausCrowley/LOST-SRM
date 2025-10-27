@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Upload</title>
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+</head>
+<body>
+    <h2>Test Image Upload</h2>
+    <form id="uploadForm">
+        <input type="file" id="imageInput" accept="image/*" required>
+        <input type="text" id="spotName" placeholder="Spot Name" value="Test Spot" required>
+        <button type="button" id="uploadBtn">Upload</button>
+    </form>
+    
+    <div id="result"></div>
+    
+    <script>
+        $('#uploadBtn').click(function() {
+            const file = $('#imageInput')[0].files[0];
+            const spotName = $('#spotName').val();
+            
+            if (!file) {
+                alert('Please select a file');
+                return;
+            }
+            
+            if (!spotName) {
+                alert('Please enter a spot name');
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('image', file);
+            formData.append('spotName', spotName);
+            
+            console.log('Uploading...', file.name, 'for spot:', spotName);
+            
+            $.ajax({
+                url: 'uploadImage',
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(response) {
+                    console.log('Success:', response);
+                    $('#result').html('<p style="color: green;">Success: ' + JSON.stringify(response) + '</p>');
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error:', xhr, status, error);
+                    $('#result').html('<p style="color: red;">Error: ' + error + '</p>');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+
